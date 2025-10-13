@@ -114,10 +114,18 @@ const ChatPage = ({ username }) => {
       </div>
 
       <div className="chat-messages">
-        {messages.map((msg) => (
+        {messages.map((msg) => {
+          const isSystem = msg.type !== 'user';
+          const isOwn = !isSystem && msg.username === username;
+          const messageClass = isSystem
+            ? 'message-system'
+            : isOwn
+              ? 'message-user'
+              : 'message-other';
+          return (
           <div 
             key={msg.id} 
-            className={`message ${msg.type === 'user' ? 'message-user' : 'message-system'}`}
+            className={`message ${messageClass}`}
           >
             <div className="message-content">
               <div className="message-header">
@@ -127,7 +135,7 @@ const ChatPage = ({ username }) => {
               <div className="message-text">{msg.message}</div>
             </div>
           </div>
-        ))}
+        );})}
         <div ref={messagesEndRef} />
       </div>
 
